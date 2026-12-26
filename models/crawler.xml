@@ -1,0 +1,141 @@
+<mujoco model="wall_crawler">
+
+    <compiler angle="degree"/>
+
+    <option timestep="0.002"
+            gravity="0 0 -9.81"
+            integrator="implicitfast"/>
+
+    <default>
+        <joint damping="0.02"/>
+        <geom friction="0.9 0.005 0.0001" condim="3"/>
+    </default>
+
+    <worldbody>
+
+        <light pos="2 0 4" dir="-1 0 -1"/>
+
+        <geom name="floor" type="plane" size="5 5 0.1" rgba="0.3 0.3 0.3 1"/>
+
+        <!-- wall at x = 0 -->
+        <geom name="wall"
+              type="box"
+              pos="-0.05 0 1.5"
+              size="0.05 1.5 1.5"
+              priority="1"
+              friction="0.9 0.005 0.0001"
+              rgba="0.75 0.75 0.75 1"/>
+
+        <body name="crawler" pos="0.065 0 0.45">
+
+            <freejoint name="root"/>
+
+            <!-- chassis -->
+            <geom name="chassis"
+                  type="box"
+                  size="0.035 0.105 0.21"
+                  mass="4"
+                  rgba="0.1 0.35 0.7 1"/>
+
+            <!-- Front left wheel -->
+            <body name="front_left" pos="0 0.135 0.15">
+
+                <joint name="fl_joint"
+                       type="hinge"
+                       axis="0 1 0"/>
+
+                <geom name="fl_wheel"
+                      type="cylinder"
+                      size="0.065 0.025"
+                      euler="90 0 0"
+                      mass="0.2"
+                      rgba="0.1 0.1 0.1 1"/>
+            
+            </body>
+
+
+            <!-- Front right wheel -->
+            <body name="front_right" pos="0 -0.135 0.15">
+
+                <joint name="fr_joint"
+                       type="hinge"
+                       axis="0 1 0"/>
+
+                <geom name="fr_wheel"
+                      type="cylinder"
+                      size="0.065 0.025"
+                      euler="90 0 0"
+                      mass="0.2"
+                      rgba="0.1 0.1 0.1 1"/>
+
+            </body>
+
+            <!-- Rear left wheel -->
+            <body name="rear_left" pos="0 0.135 -0.15">
+
+                <joint name="rl_joint"
+                       type="hinge"
+                       axis="0 1 0"/>
+
+                <geom name="rl_wheel"
+                      type="cylinder"
+                      size="0.065 0.025"
+                      euler="90 0 0"
+                      mass="0.2"
+                      rgba="0.1 0.1 0.1 1"/>
+
+            </body>
+
+            <!-- Rear right wheel -->
+            <body name="rear_right" pos="0 -0.135 -0.15">
+
+                <joint name="rr_joint"
+                       type="hinge"
+                       axis="0 1 0"/>
+
+                <geom name="rr_wheel"
+                      type="cylinder"
+                      size="0.065 0.025"
+                      euler="90 0 0"
+                      mass="0.2"
+                      rgba="0.1 0.1 0.1 1"/>
+
+            </body>
+
+        </body>
+
+    </worldbody>
+
+    <actuator>
+
+        <velocity name="fl_motor"
+                  joint="fl_joint"
+                  gear="-1"
+                  kv="3"
+                  ctrlrange="-12 12"
+                  forcerange="-3 3"/>
+
+        <velocity name="fr_motor"
+                  joint="fr_joint"
+                  gear="-1"
+                  kv="3"
+                  ctrlrange="-12 12"
+                  forcerange="-3 3"/>
+
+        <velocity name="rl_motor"
+                  joint="rl_joint"
+                  gear="-1"
+                  kv="3"
+                  ctrlrange="-12 12"
+                  forcerange="-3 3"/>
+
+        <velocity name="rr_motor"
+                  joint="rr_joint"
+                  gear="-1"
+                  kv="3"
+                  ctrlrange="-12 12"
+                  forcerange="-3 3"/>
+
+    </actuator>
+
+</mujoco>
